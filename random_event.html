@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Random Event Generator</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-color: white;
+      color: black;
+    }
+
+    #rollButton {
+      width: 100%;
+      height: 100%;
+      font-size: 1px; /* hide button text */
+      border: none;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #result {
+      font-size: 80px;  /* HUGE text */
+      line-height: 1.2;
+      word-wrap: break-word;
+      max-width: 95%;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <button id="rollButton" onclick="rollEvent()">
+    <div id="result">🎲 Tap anywhere to roll!</div>
+  </button>
+
+  <script>
+    const events = [
+      "🍔 Eat something new",
+      "🥐 Have breakfast outside",
+      "🏞️ Go for a walk",
+      "🎨 Draw something",
+      "📚 Read a random book",
+      "🎬 Watch a random film",
+      "🎲 Play a board game",
+      "🎧 Listen to new music",
+      "🧩 Do a puzzle",
+      "☕ Visit a cafe",
+      "🚴 Go cycling",
+      "🏃 Go for a run",
+      "🧘 Practice yoga",
+      "☀️ Watch the sunrise",
+      "🌙 Watch the sunset",
+      "📖 Write in a journal",
+      "✏️ Sketch something",
+      "🎭 Watch a theatre show",
+      "🎤 Listen to a podcast",
+      "🍷 Try a new drink",
+      "🛋️ Relax for 1 hour",
+      "🛏️ Take a short nap",
+      "🍳 Cook a new recipe",
+      "🌳 Visit a park",
+      "🖼️ Go to an art gallery",
+      "🛍️ Browse a market",
+      "🎾 Play a sport",
+      "⚽ Play football",
+      "🏸 Play badminton",
+      "🥋 Practice martial arts",
+      "🏕️ Go camping",
+      "🧗 Try a new physical activity",
+      "📷 Take photos around your area",
+      "🎶 Attend a music event",
+      "🧪 Do a science experiment",
+      "💡 Learn something new online",
+      "🎮 Play a video game",
+      "🖥️ Watch a documentary",
+      "📡 Explore Google Earth",
+      "🚗 Take a random drive",
+      "🚶 Explore a new street",
+      "🌊 Go near water",
+      "🌲 Go for a nature walk",
+      "🛶 Try a small adventure activity",
+      "✉️ Write a letter to a friend",
+      "📞 Call someone unexpectedly",
+      "🎁 Give someone a small gift",
+      "📦 Organize your stuff",
+      "🗑️ Declutter something",
+      "🧼 Clean something",
+      "💪 Try a new exercise",
+      "🕺 Dance to music",
+      "💃 Try a new dance style",
+      "🎳 Go bowling",
+      "🏹 Try an unusual sport",
+      "🛴 Go scootering or skating",
+      "📸 Try a photography challenge",
+      "🎨 Try a new craft",
+      "✂️ Make something DIY",
+      "🧩 Complete a puzzle",
+      "🪴 Plant something",
+      "🌺 Visit a garden",
+      "🌐 Explore a new website",
+      "🗺️ Plan a random future trip",
+      "🛒 Go shopping for something random",
+      "🥗 Try a new type of food",
+      "🍰 Bake a dessert",
+      "🫖 Try a new tea or coffee",
+      "🎯 Play darts or a similar game",
+      "🧳 Pack for a mini day trip",
+      "🚦 Change your daily route",
+      "🛹 Try skating or skateboarding",
+      "🚲 Rent a bike for the day",
+      "🎨 Make digital art",
+      "🎼 Compose a short tune",
+      "🎹 Play music if you can",
+      "🎤 Try karaoke",
+      "📚 Visit a library",
+      "🖋️ Try calligraphy",
+      "✈️ Plan a hypothetical adventure",
+      "🛶 Go to a lake or river",
+      "🌌 Stargaze at night",
+      "🌠 Watch for shooting stars",
+      "📖 Read a poetry book",
+      "📰 Read a random magazine",
+      "📦 Unpack something",
+      "🖼️ Rearrange your room",
+      "📍 Explore a new part of town",
+      "🛍️ Browse a local market",
+      "🚶‍♂️ Walk a new path",
+      "🏞️ Explore nearby nature",
+      "🎬 Watch a short film online",
+      "🎭 Try an improv activity",
+      "🎲 Roll a dice game alone",
+      "🎯 Try a target game",
+      "🖌️ Paint something abstract",
+      "🎼 Listen to a new genre",
+      "🛏️ Rearrange your bedroom",
+      "🧘 Try mindfulness",
+      "📝 Make a list of 10 ideas",
+      "💭 Daydream for 15 minutes",
+      "🎵 Create a short song",
+      "🖥️ Explore random YouTube channels",
+      "📚 Learn a new fact",
+      "🗂️ Organize digital files",
+      "📷 Try a photo scavenger hunt",
+      "🚶 Walk somewhere random",
+      "🛒 Pick something random at a store",
+      "🍹 Mix a new drink",
+      "🎂 Try a new dessert",
+      "🧩 Create a mini challenge",
+      "🖼️ Visit an online museum",
+      "📖 Read a short story",
+      "🛋️ Do nothing for 10 minutes",
+      "📝 Write down your dreams",
+      "🎨 Try drawing with your non-dominant hand",
+      "📷 Take 5 random photos",
+      "🎲 Roll dice and make up a story"
+    ];
+
+    function rollEvent() {
+      const roll = Math.floor(Math.random()*100) + 1;
+      const eventIndex = Math.min(roll - 1, events.length - 1);
+      document.getElementById('result').innerText = `${roll} — ${events[eventIndex]}`;
+    }
+  </script>
+</body>
+</html>
